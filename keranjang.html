@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kelola pesanan dan checkout.">
+<title>Pesanan | Kedai Nusantara</title>
+<script>document.documentElement.dataset.tema=localStorage.getItem("kedai_tema")||(matchMedia("(prefers-color-scheme: dark)").matches?"gelap":"terang");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="keranjang">
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="index.html">Kedai Nusantara</a>
+  <nav class="nav-wrap" aria-label="Navigasi utama"><ul class="nav">
+    <li><a href="index.html">Beranda</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="keranjang.html" aria-current="page">Pesanan</a></li>
+    <li><a href="riwayat.html">Riwayat</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="kontak.html">Kontak</a></li>
+  </ul></nav>
+  <div class="aksi-header">
+    <button class="ikon" id="tema" type="button" aria-label="Ganti tema terang atau gelap">🌙</button>
+    <button class="ikon" id="buka-drawer" type="button" aria-label="Buka keranjang">🛒<span class="badge">0</span></button>
+  </div>
+</div></header>
+<main class="section"><div class="wrap">
+  <h1>Pesanan Anda</h1>
+  <section id="area-order" aria-label="Keranjang dan checkout"><p class="sub">Atur jumlah, pakai promo, lalu isi data pemesan.</p>
+  <div class="dua">
+    <div>
+      <div class="panel"><div id="daftar"></div>
+        <p style="margin-top:12px"><button class="btn garis kecil" id="kosongkan" type="button">Kosongkan pesanan</button></p></div>
+      <form class="panel" id="form-order" novalidate style="margin-top:18px">
+        <h2>Data pemesan</h2>
+        <div class="field" id="f-nama"><label for="nama">Nama</label><input id="nama" name="nama" autocomplete="name"><div class="error"></div></div>
+        <div class="field" id="f-hp"><label for="hp">Nomor HP</label><input id="hp" name="hp" inputmode="numeric" placeholder="08xxxxxxxxxx"><div class="error"></div></div>
+        <div class="field"><label for="tipe">Tipe pesanan</label>
+          <select id="tipe" name="tipe"><option>Makan di tempat</option><option>Bawa pulang</option><option value="Antar">Antar (ongkir Rp 5.000)</option></select></div>
+        <div class="field" id="f-meja"><label for="meja">Nomor meja</label><input id="meja" name="meja" type="number" min="1" max="20" placeholder="1 sampai 20"><div class="error"></div></div>
+        <div class="field" id="f-alamat" hidden><label for="alamat">Alamat antar</label><textarea id="alamat" name="alamat" rows="2"></textarea><div class="error"></div></div>
+        <fieldset class="field" id="f-bayar"><legend>Metode pembayaran</legend>
+          <div class="radio"><label><input type="radio" name="bayar" value="Tunai"> Tunai</label>
+          <label><input type="radio" name="bayar" value="QRIS"> QRIS</label>
+          <label><input type="radio" name="bayar" value="Transfer Bank"> Transfer bank</label></div><div class="error"></div></fieldset>
+        <div class="qris" id="qris-box" hidden>
+          <div id="qris-gambar" class="qr-box"></div>
+          <p>Scan dengan GoPay, BCA, Mandiri, BNI, BRI, atau e-wallet lain. Nominal <strong id="qris-total">Rp 0</strong> terisi otomatis dan berubah mengikuti pesanan. Setelah bayar, tekan "Konfirmasi pesanan".</p>
+        </div>
+        <div class="field"><label for="catatan">Catatan (opsional)</label><input id="catatan" name="catatan" placeholder="Contoh: sambal dipisah"></div>
+        <button class="btn" type="submit">Konfirmasi pesanan</button>
+      </form>
+    </div>
+    <aside class="panel ringkas" aria-label="Ringkasan pembayaran">
+      <h2>Ringkasan</h2>
+      <div class="field"><label for="kode">Kode promo</label>
+        <div style="display:flex;gap:8px"><input id="kode" placeholder="NUSANTARA10"><button class="btn sekunder" id="btn-promo" type="button">Pakai</button></div></div>
+      <div class="pesan" id="pesan-promo" role="status"></div>
+      <dl><dt>Subtotal</dt><dd id="r-sub">Rp 0</dd><dt>Diskon</dt><dd id="r-diskon">Rp 0</dd><dt>Pajak 10%</dt><dd id="r-pajak">Rp 0</dd><dt>Ongkir</dt><dd id="r-ongkir">Rp 0</dd>
+      <dt class="total">Total bayar</dt><dd class="total" id="r-total">Rp 0</dd></dl>
+    </aside>
+  </div></section>
+  <section id="struk" hidden aria-label="Struk pesanan">
+    <div class="struk"><h2>Pesanan diterima</h2><p style="text-align:center;margin-bottom:12px">Terima kasih! Pesanan Anda sedang diproses.</p><div id="struk-isi"></div></div>
+    <p style="text-align:center;margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap" class="noprint"><button class="btn" onclick="window.print()">Cetak struk</button>
+    <a class="btn sekunder" id="wa" href="#" target="_blank" rel="noopener">Bagikan ke WhatsApp</a>
+    <a class="btn garis" href="riwayat.html">Lihat riwayat</a></p>
+  </section>
+</div></main>
+<div id="overlay" class="overlay"></div>
+<aside id="drawer" class="drawer" aria-label="Keranjang pesanan" aria-hidden="true">
+  <header><h2>Pesanan Anda</h2><button class="ikon" id="tutup-drawer" type="button" aria-label="Tutup keranjang">✕</button></header>
+  <div id="drawer-list"></div>
+  <footer><p class="drawer-total"><span>Subtotal</span><strong id="drawer-total">Rp 0</strong></p><a class="btn" href="keranjang.html">Lanjut ke pembayaran</a></footer>
+</aside>
+<dialog id="dlg" aria-label="Detail menu"></dialog>
+<footer class="site-footer"><div class="wrap"><p>© 2026 Kedai Nusantara. Jl. Raya Serang No. 12, Banten. Buka setiap hari pukul 08.00–21.00.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

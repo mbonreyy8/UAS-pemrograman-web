@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dashboard penjualan Kedai Nusantara.">
+<title>Dashboard | Kedai Nusantara</title>
+<script>document.documentElement.dataset.tema=localStorage.getItem("kedai_tema")||(matchMedia("(prefers-color-scheme: dark)").matches?"gelap":"terang");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="dashboard">
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="index.html">Kedai Nusantara</a>
+  <nav class="nav-wrap" aria-label="Navigasi utama"><ul class="nav">
+    <li><a href="index.html">Beranda</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="keranjang.html">Pesanan</a></li>
+    <li><a href="riwayat.html">Riwayat</a></li>
+    <li><a href="dashboard.html" aria-current="page">Dashboard</a></li>
+    <li><a href="kontak.html">Kontak</a></li>
+  </ul></nav>
+  <div class="aksi-header">
+    <button class="ikon" id="tema" type="button" aria-label="Ganti tema terang atau gelap">🌙</button>
+    <button class="ikon" id="buka-drawer" type="button" aria-label="Buka keranjang">🛒<span class="badge">0</span></button>
+  </div>
+</div></header>
+<main class="section"><div class="wrap">
+  <h1>Dashboard Penjualan</h1><p class="sub">Ringkasan dari pesanan yang tersimpan di browser ini.</p>
+  <div class="toolbar noprint">
+    <button class="btn sekunder kecil" id="seed" type="button">Buat data contoh</button>
+    <button class="btn garis kecil" id="ekspor" type="button">Ekspor CSV</button>
+    <button class="btn bahaya kecil" id="reset" type="button">Hapus semua data</button>
+  </div>
+  <div class="kpi" id="kpi"></div>
+  <div class="dua2">
+    <section class="panel"><h2>Pendapatan 7 hari terakhir</h2><div class="chart7" id="chart7"></div></section>
+    <section class="panel"><h2>Menu terlaris</h2><div id="terlaris"></div></section>
+  </div>
+  <div class="dua2">
+    <section class="panel"><h2>Metode pembayaran</h2><div id="metode"></div></section>
+    <section class="panel"><h2>Pesanan terbaru</h2><div class="scroll"><table id="tabel"></table></div></section>
+  </div>
+</div></main>
+<div id="overlay" class="overlay"></div>
+<aside id="drawer" class="drawer" aria-label="Keranjang pesanan" aria-hidden="true">
+  <header><h2>Pesanan Anda</h2><button class="ikon" id="tutup-drawer" type="button" aria-label="Tutup keranjang">✕</button></header>
+  <div id="drawer-list"></div>
+  <footer><p class="drawer-total"><span>Subtotal</span><strong id="drawer-total">Rp 0</strong></p><a class="btn" href="keranjang.html">Lanjut ke pembayaran</a></footer>
+</aside>
+<dialog id="dlg" aria-label="Detail menu"></dialog>
+<footer class="site-footer"><div class="wrap"><p>© 2026 Kedai Nusantara. Jl. Raya Serang No. 12, Banten. Buka setiap hari pukul 08.00–21.00.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

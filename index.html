@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kedai makanan tradisional Nusantara, pesan online dengan mudah.">
+<title>Beranda | Kedai Nusantara</title>
+<script>document.documentElement.dataset.tema=localStorage.getItem("kedai_tema")||(matchMedia("(prefers-color-scheme: dark)").matches?"gelap":"terang");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="beranda">
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="index.html">Kedai Nusantara</a>
+  <nav class="nav-wrap" aria-label="Navigasi utama"><ul class="nav">
+    <li><a href="index.html" aria-current="page">Beranda</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="keranjang.html">Pesanan</a></li>
+    <li><a href="riwayat.html">Riwayat</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="kontak.html">Kontak</a></li>
+  </ul></nav>
+  <div class="aksi-header">
+    <button class="ikon" id="tema" type="button" aria-label="Ganti tema terang atau gelap">🌙</button>
+    <button class="ikon" id="buka-drawer" type="button" aria-label="Buka keranjang">🛒<span class="badge">0</span></button>
+  </div>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="judul"><div class="wrap">
+  <div>
+    <h1 id="judul">Masakan Nusantara yang dimasak pelan, dipesan dalam semenit.</h1>
+    <p>Gudeg, rendang, soto, sampai klepon. Pilih menu, bayar dengan QRIS yang nominalnya terisi otomatis, lalu pantau pesanan dari dapur sampai meja.</p>
+    <div class="tombol"><a class="btn" href="menu.html">Lihat semua menu</a><a class="btn garis" href="keranjang.html">Buka pesanan</a></div>
+  </div>
+  <aside id="unggulan-wrap" aria-label="Hidangan pilihan"><div class="unggulan"><div id="unggulan" aria-live="polite"></div><div class="titik" id="titik"></div></div></aside>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <h2>Menu populer</h2><p class="sub">Paling sering dipesan pelanggan kami.</p>
+  <div class="grid" id="populer"></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <h2>Cara memesan</h2><p class="sub">Selesai dalam empat langkah.</p>
+  <ol class="langkah">
+    <li>Buka halaman Menu, cari atau saring hidangan.</li>
+    <li>Tekan "Tambah" lalu cek keranjang di pojok kanan atas.</li>
+    <li>Isi data pemesan, pakai kode promo, pilih cara bayar.</li>
+    <li>Pantau status pesanan di halaman Riwayat.</li>
+  </ol>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <h2>Kata pelanggan</h2><p class="sub">Ulasan contoh untuk keperluan tampilan.</p>
+  <div class="testi"><div id="testi-isi" aria-live="polite"></div>
+    <div class="nav-testi"><button class="btn garis kecil" id="testi-prev" type="button" style="color:#fff">Sebelumnya</button><button class="btn kecil" id="testi-next" type="button">Berikutnya</button></div></div>
+</div></section>
+</main>
+<div id="overlay" class="overlay"></div>
+<aside id="drawer" class="drawer" aria-label="Keranjang pesanan" aria-hidden="true">
+  <header><h2>Pesanan Anda</h2><button class="ikon" id="tutup-drawer" type="button" aria-label="Tutup keranjang">✕</button></header>
+  <div id="drawer-list"></div>
+  <footer><p class="drawer-total"><span>Subtotal</span><strong id="drawer-total">Rp 0</strong></p><a class="btn" href="keranjang.html">Lanjut ke pembayaran</a></footer>
+</aside>
+<dialog id="dlg" aria-label="Detail menu"></dialog>
+<footer class="site-footer"><div class="wrap"><p>© 2026 Kedai Nusantara. Jl. Raya Serang No. 12, Banten. Buka setiap hari pukul 08.00–21.00.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
